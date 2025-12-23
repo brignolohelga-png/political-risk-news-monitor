@@ -13,5 +13,13 @@ The tool scrapes recent headlines from major international news outlets using RS
 3. Aggregate daily counts by theme
 4. Generate charts and a written brief
 
-## Disclaimer
-This project is only for learning purposes. It is a simplified, rule-based monitoring tool and cannot be used for predictions. 
+## How to run
+1. Fetch headlines:  python src/fetch_rss.py  ---> this creates a file in data/raw/ like headlines_YYYYMMDD_HHMM.csv
+2. Classify headlines into themes:  python src/classify_themes.py data/raw/headlines_YYYYMMDD_HHMM.csv  ---> this creates a file in data/processed/ like classified_YYYYMMDD_HHMM.csv
+3. Generate charts:  python src/build_dashboard_data.py data/processed/classified_YYYYMMDD_HHMM.csv  ---> charts will appear in outputs/charts/, and theme counts in outputs/counts.csv
+4. Generate the brief:  python src/make_report.py data/processed/classified_YYYYMMDD_HHMM.csv  ---> the brief is saved to outputs/briefs/brief.md
+
+## Limitations
+- Headline-only classification misses context
+- RSS feeds include only recent articles, not the full archives
+- This is a simplified, rule-based monitoring tool and cannot be used for predictions
